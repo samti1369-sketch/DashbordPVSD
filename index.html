@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard กองมาตรฐานการประเมินราคาทรัพย์สิน</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #071d3a;
+      --navy2: #123b68;
+      --blue: #1d4ed8;
+      --gold: #d6a83c;
+      --gold2: #f7d77a;
+      --text: #172033;
+      --muted: #667085;
+      --line: rgba(15, 23, 42, .11);
+      --shadow: 0 22px 55px rgba(15, 31, 58, .14);
+      --radius: 26px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: "Sarabun", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(29, 78, 216, .16), transparent 34%),
+        radial-gradient(circle at top right, rgba(214, 168, 60, .20), transparent 30%),
+        linear-gradient(180deg, #eef4ff 0%, #f8fafc 42%, #eef2f7 100%);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 30px 22px 72px;
+      color: white;
+      background: linear-gradient(135deg, rgba(7, 29, 58, .98), rgba(16, 58, 104, .95));
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 84% 15%, rgba(247, 215, 122, .32), transparent 30%),
+        radial-gradient(circle at 12% 18%, rgba(59, 130, 246, .20), transparent 30%),
+        linear-gradient(120deg, rgba(7, 29, 58, .92), rgba(7, 29, 58, .74));
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 56px;
+      height: 56px;
+      border-radius: 19px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: var(--navy);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, .26);
+      font-size: 27px;
+      flex: 0 0 auto;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 18px;
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .brand span {
+      display: block;
+      margin-top: 3px;
+      font-size: 13px;
+      opacity: .82;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(255, 255, 255, .22);
+      background: rgba(255, 255, 255, .10);
+      backdrop-filter: blur(12px);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.38fr .62fr;
+      gap: 32px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      color: var(--gold2);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .9px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(32px, 5vw, 58px);
+      line-height: 1.10;
+      letter-spacing: -1.35px;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      max-width: 940px;
+      margin: 18px 0 0;
+      color: rgba(255, 255, 255, .86);
+      font-size: 18px;
+      line-height: 1.78;
+    }
+
+    .hero-card {
+      border: 1px solid rgba(255, 255, 255, .20);
+      background: rgba(255, 255, 255, .12);
+      backdrop-filter: blur(16px);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .18);
+    }
+
+    .hero-card .label {
+      color: rgba(255, 255, 255, .72);
+      font-size: 13px;
+    }
+
+    .hero-card .num {
+      margin-top: 8px;
+      font-size: 44px;
+      line-height: 1;
+      font-weight: 800;
+    }
+
+    .hero-card .hint {
+      margin-top: 12px;
+      color: rgba(255, 255, 255, .80);
+      font-size: 14px;
+      line-height: 1.62;
+    }
+
+    main {
+      max-width: 1440px;
+      margin: -44px auto 0;
+      padding: 0 22px 54px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr 230px 170px;
+      gap: 12px;
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.75);
+      background: rgba(255,255,255,.88);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      margin-bottom: 22px;
+    }
+
+    .search-wrap { position: relative; }
+
+    .search-wrap span {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #778198;
+      font-size: 18px;
+    }
+
+    input, select {
+      width: 100%;
+      border: 1px solid rgba(15, 23, 42, .12);
+      border-radius: 16px;
+      padding: 14px 14px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--text);
+      outline: none;
+    }
+
+    input { padding-left: 44px; }
+
+    input:focus, select:focus {
+      border-color: rgba(29,78,216,.55);
+      box-shadow: 0 0 0 4px rgba(29,78,216,.10);
+    }
+
+    .category-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 0 0 28px;
+    }
+
+    .tab {
+      border: 1px solid rgba(15,23,42,.10);
+      background: rgba(255,255,255,.88);
+      color: var(--navy2);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(15,31,58,.06);
+      transition: .18s ease;
+    }
+
+    .tab:hover {
+      transform: translateY(-2px);
+      border-color: rgba(214,168,60,.38);
+    }
+
+    .tab.active {
+      color: #fff;
+      background: linear-gradient(135deg, var(--navy2), var(--blue));
+      border-color: transparent;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 28px;
+      letter-spacing: -.5px;
+    }
+
+    .section-head p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ecfdf3;
+      color: #047857;
+      padding: 9px 13px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 4px rgba(16,185,129,.16);
+    }
+
+    .category-section {
+      margin-bottom: 34px;
+      scroll-margin-top: 24px;
+    }
+
+    .category-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 0 0 14px;
+      padding: 14px 18px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(255,255,255,.92), rgba(255,248,231,.86));
+      border: 1px solid rgba(255,255,255,.78);
+      box-shadow: 0 12px 28px rgba(15,31,58,.08);
+    }
+
+    .category-title h3 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .category-count {
+      display: inline-flex;
+      align-items: center;
+      color: #1e3a8a;
+      background: #eef4ff;
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .dash-card {
+      border: 1px solid rgba(255,255,255,.86);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.96);
+      box-shadow: 0 12px 32px rgba(15,31,58,.10);
+      overflow: hidden;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+      min-height: 500px;
+    }
+
+    .dash-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 50px rgba(15,31,58,.17);
+      border-color: rgba(214,168,60,.44);
+    }
+
+    .preview {
+      height: 320px;
+      position: relative;
+      background: linear-gradient(135deg, #eaf0fb, #fff8e7);
+      border-bottom: 1px solid rgba(15,23,42,.08);
+      overflow: hidden;
+    }
+
+    .window-bar {
+      height: 38px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 13px;
+      background: #f8fafc;
+      border-bottom: 1px solid rgba(15,23,42,.08);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      flex: 0 0 auto;
+    }
+
+    .dot:nth-child(1) { background: #ef4444; }
+    .dot:nth-child(2) { background: #f59e0b; }
+    .dot:nth-child(3) { background: #22c55e; }
+
+    .url-chip {
+      margin-left: 8px;
+      min-width: 0;
+      flex: 1;
+      color: #8993a5;
+      font-size: 11px;
+      background: #eef2f7;
+      border-radius: 999px;
+      padding: 4px 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .iframe-viewport {
+      position: relative;
+      width: 100%;
+      height: calc(100% - 38px);
+      background: white;
+      overflow: hidden;
+    }
+
+    .iframe-viewport iframe {
+      width: 1200px;
+      height: 760px;
+      border: 0;
+      background: white;
+      display: block;
+      transform: scale(.47);
+      transform-origin: top left;
+      pointer-events: none;
+    }
+
+    .iframe-cover {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      background: linear-gradient(180deg, transparent 70%, rgba(255,255,255,.20));
+    }
+
+    .card-body {
+      padding: 20px 22px 22px;
+    }
+
+    .card-title-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .title-left {
+      display: flex;
+      gap: 12px;
+      min-width: 0;
+      align-items: flex-start;
+    }
+
+    .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #fff5d7, #eef4ff);
+      border: 1px solid rgba(214,168,60,.25);
+      font-size: 25px;
+      flex: 0 0 auto;
+    }
+
+    .order {
+      color: #8a94a6;
+      background: #f2f5f9;
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+
+    .dash-card h4 {
+      margin: 0 0 7px;
+      color: var(--navy);
+      font-size: 21px;
+      line-height: 1.38;
+      letter-spacing: -.2px;
+    }
+
+    .dash-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.66;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      max-width: 62%;
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: #eef4ff;
+      color: #1e3a8a;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .open-btn {
+      color: white;
+      background: linear-gradient(135deg, var(--navy2), var(--blue));
+      border-radius: 999px;
+      padding: 9px 13px;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .loading, .empty, .error {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      color: var(--muted);
+      line-height: 1.8;
+      box-shadow: 0 10px 26px rgba(15,31,58,.07);
+    }
+
+    .error {
+      color: #9f1239;
+      background: #fff1f2;
+      border-color: rgba(225,29,72,.18);
+    }
+
+    .note {
+      margin-top: 22px;
+      border-radius: 20px;
+      border: 1px dashed rgba(15,23,42,.18);
+      background: rgba(255,255,255,.70);
+      padding: 16px 18px;
+      color: #5d6678;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .note strong { color: var(--navy); }
+
+    footer {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 22px 34px;
+      color: #7a8497;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 1100px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-card { max-width: 420px; }
+      .toolbar { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: 1fr; }
+      .preview { height: 360px; }
+      .iframe-viewport iframe {
+        width: 1300px;
+        height: 820px;
+        transform: scale(.50);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .hero { padding: 24px 16px 64px; }
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 30px;
+      }
+      .badge { white-space: normal; }
+      main { padding: 0 16px 42px; }
+      .section-head,
+      .category-title {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .preview { height: 260px; }
+      .iframe-viewport iframe {
+        width: 1120px;
+        height: 740px;
+        transform: scale(.34);
+      }
+      .dash-card { min-height: 460px; }
+      .order { display: none; }
+      .card-footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .tag { max-width: 100%; }
+    }
+  </style>
+</head>
+
+<body>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="topbar">
+        <div class="brand">
+          <div class="brand-mark">◆</div>
+          <div>
+            <strong>กองมาตรฐานการประเมินราคาทรัพย์สิน</strong>
+            <span>Property Valuation Standards Division</span>
+          </div>
+        </div>
+        <div class="badge">Dashboard Gallery by Category</div>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">TREASURY DATA & VALUATION INTELLIGENCE</div>
+          <h1>Dashboard กองมาตรฐานการประเมินราคาทรัพย์สิน</h1>
+          <p class="subtitle">
+            ศูนย์รวมแดชบอร์ดในรูปแบบแกลเลอรี โดยแยกรายการตามหมวดหมู่จากคอลัมน์ category ใน Google Sheet
+            เพื่อให้ค้นหา เลือกใช้งาน และบริหารจัดการแดชบอร์ดได้อย่างเป็นระบบ
+          </p>
+        </div>
+
+        <div class="hero-card">
+          <div class="label">จำนวนแดชบอร์ดที่แสดงผล</div>
+          <div class="num" id="totalCount">0</div>
+          <div class="hint">แยกหมวดหมู่จากคอลัมน์ <strong>category</strong> และแสดงเฉพาะสถานะ <strong>active</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="toolbar">
+      <div class="search-wrap">
+        <span>⌕</span>
+        <input id="searchInput" type="text" placeholder="ค้นหาแดชบอร์ด เช่น ที่ดิน กรุงเทพมหานคร ผู้ทรงคุณวุฒิ..." />
+      </div>
+
+      <select id="categoryFilter">
+        <option value="all">ทุกหมวดหมู่</option>
+      </select>
+
+      <select id="sortFilter">
+        <option value="order">เรียงตามลำดับ</option>
+        <option value="title">เรียงตามชื่อ</option>
+        <option value="category">เรียงตามหมวดหมู่</option>
+      </select>
+    </section>
+
+    <div class="category-tabs" id="categoryTabs"></div>
+
+    <section class="section-head">
+      <div>
+        <h2>รายการแดชบอร์ดตามหมวดหมู่</h2>
+        <p>ระบบจะสร้าง Section แยกตามค่า category ใน Google Sheet อัตโนมัติ</p>
+      </div>
+      <div class="status"><span class="status-dot"></span> เชื่อมต่อ Google Sheet</div>
+    </section>
+
+    <section id="categoryContainer">
+      <div class="loading">กำลังโหลดข้อมูลแดชบอร์ด...</div>
+    </section>
+
+    <div class="note">
+      <strong>หมายเหตุ:</strong>
+      ถ้าบางหน้าไม่แสดงตัวอย่างในกรอบ อาจเกิดจากเว็บไซต์ปลายทางตั้งค่าไม่อนุญาตให้ฝังด้วย iframe
+      แต่ยังสามารถกดปุ่ม <strong>เปิดเต็มหน้า</strong> ได้ตามปกติ
+    </div>
+  </main>
+
+  <footer>
+    © Dashboard Portal | กองมาตรฐานการประเมินราคาทรัพย์สิน
+  </footer>
+
+  <script>
+    const SHEET_ID = "10qWNIqs5Qy6sKoHoeEU3xY3fCV8HdaZQFT4FkCW9N4k";
+    const SHEET_GID = "0";
+    const SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${SHEET_GID}`;
+
+    const FALLBACK_DASHBOARDS = [
+      {
+        id: "committee",
+        title: "แดชบอร์ดผู้ทรงคุณวุฒิ",
+        description: "แสดงข้อมูลผู้ทรงคุณวุฒิ คณะกรรมการ และสถานะที่เกี่ยวข้อง",
+        url: "https://akekalak12-glitch.github.io/Dashboard_Committee/",
+        category: "บุคลากร",
+        icon: "👥",
+        status: "active",
+        order: 1
+      },
+      {
+        id: "landprice",
+        title: "แดชบอร์ดราคาประเมินที่ดิน",
+        description: "แสดงข้อมูลราคาประเมินที่ดินและข้อมูลภาพรวมตามพื้นที่",
+        url: "https://samti1369-sketch.github.io/dashboard-landprice/",
+        category: "ราคาประเมินที่ดิน",
+        icon: "📍",
+        status: "active",
+        order: 2
+      },
+      {
+        id: "bangkok",
+        title: "แดชบอร์ดกรุงเทพมหานคร",
+        description: "แสดงข้อมูลราคาประเมินและข้อมูลที่เกี่ยวข้องในพื้นที่กรุงเทพมหานคร",
+        url: "https://samti1369-sketch.github.io/-bangkok/",
+        category: "กรุงเทพมหานคร",
+        icon: "🏙️",
+        status: "active",
+        order: 3
+      },
+      {
+        id: "landprice_change",
+        title: "แดชบอร์ดการเปลี่ยนแปลงราคาประเมินที่ดิน",
+        description: "แสดงข้อมูลเปรียบเทียบและการเปลี่ยนแปลงราคาประเมินที่ดิน",
+        url: "https://samti1369-sketch.github.io/Landprice_Change2/",
+        category: "การเปลี่ยนแปลงราคา",
+        icon: "📊",
+        status: "active",
+        order: 4
+      }
+    ];
+
+    let dashboards = [];
+    let selectedCategory = "all";
+
+    function parseCSV(text) {
+      const rows = [];
+      let current = "";
+      let row = [];
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        const next = text[i + 1];
+
+        if (char === '"' && inQuotes && next === '"') {
+          current += '"';
+          i++;
+        } else if (char === '"') {
+          inQuotes = !inQuotes;
+        } else if (char === "," && !inQuotes) {
+          row.push(current.trim());
+          current = "";
+        } else if ((char === "\n" || char === "\r") && !inQuotes) {
+          if (current.length || row.length) {
+            row.push(current.trim());
+            rows.push(row);
+            row = [];
+            current = "";
+          }
+          if (char === "\r" && next === "\n") i++;
+        } else {
+          current += char;
+        }
+      }
+
+      if (current.length || row.length) {
+        row.push(current.trim());
+        rows.push(row);
+      }
+
+      return rows;
+    }
+
+    function rowsToObjects(rows) {
+      if (!rows.length) return [];
+      const headers = rows[0].map(h => String(h || "").trim().toLowerCase());
+      return rows.slice(1)
+        .filter(row => row.some(cell => String(cell || "").trim() !== ""))
+        .map(row => {
+          const obj = {};
+          headers.forEach((header, index) => obj[header] = row[index] || "");
+          return obj;
+        });
+    }
+
+    function getValue(item, keys, fallback = "") {
+      for (const key of keys) {
+        const value = item[key];
+        if (value !== undefined && String(value).trim() !== "") return String(value).trim();
+      }
+      return fallback;
+    }
+
+    function prepareData(rawItems) {
+      return rawItems.map((item, index) => {
+        const title = getValue(item, ["title", "name", "ชื่อ", "ชื่อแดชบอร์ด"], `Dashboard ${index + 1}`);
+        const description = getValue(item, ["description", "desc", "รายละเอียด", "คำอธิบาย"], "คลิกเพื่อเปิดแดชบอร์ด");
+        const url = getValue(item, ["url", "link", "ลิงก์", "link dashboard"]);
+        const category = getValue(item, ["category", "หมวดหมู่", "กลุ่ม"], "ทั่วไป");
+        const icon = getValue(item, ["icon", "ไอคอน"], "📊");
+        const status = getValue(item, ["status", "สถานะ"], "active").toLowerCase();
+        const order = Number(getValue(item, ["order", "ลำดับ"], index + 1)) || index + 1;
+        const id = getValue(item, ["id", "รหัส"], `dashboard-${index + 1}`);
+        return { id, title, description, url, category, icon, status, order };
+      }).filter(item => item.status === "active" && item.url);
+    }
+
+    function escapeHTML(value) {
+      return String(value || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function escapeAttr(value) {
+      return escapeHTML(value).replaceAll("`", "&#096;");
+    }
+
+    function getCategories(items = dashboards) {
+      return [...new Set(items.map(item => item.category || "ทั่วไป"))]
+        .sort((a, b) => a.localeCompare(b, "th"));
+    }
+
+    function renderCategoryControls() {
+      const select = document.getElementById("categoryFilter");
+      const tabs = document.getElementById("categoryTabs");
+      const categories = getCategories();
+
+      select.innerHTML = `<option value="all">ทุกหมวดหมู่</option>`;
+      categories.forEach(category => {
+        const option = document.createElement("option");
+        option.value = category;
+        option.textContent = category;
+        select.appendChild(option);
+      });
+      select.value = selectedCategory;
+
+      tabs.innerHTML = "";
+      const allButton = createTab("all", `ทั้งหมด (${dashboards.length})`);
+      tabs.appendChild(allButton);
+
+      categories.forEach(category => {
+        const count = dashboards.filter(item => item.category === category).length;
+        tabs.appendChild(createTab(category, `${category} (${count})`));
+      });
+    }
+
+    function createTab(value, label) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = `tab ${selectedCategory === value ? "active" : ""}`;
+      button.textContent = label;
+      button.addEventListener("click", () => {
+        selectedCategory = value;
+        document.getElementById("categoryFilter").value = value;
+        applyFilters();
+      });
+      return button;
+    }
+
+    function sortItems(items) {
+      const sortBy = document.getElementById("sortFilter").value;
+      const sorted = [...items];
+
+      if (sortBy === "title") {
+        sorted.sort((a, b) => a.title.localeCompare(b.title, "th"));
+      } else if (sortBy === "category") {
+        sorted.sort((a, b) => a.category.localeCompare(b.category, "th") || a.order - b.order);
+      } else {
+        sorted.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, "th"));
+      }
+
+      return sorted;
+    }
+
+    function groupByCategory(items) {
+      return items.reduce((groups, item) => {
+        const category = item.category || "ทั่วไป";
+        if (!groups[category]) groups[category] = [];
+        groups[category].push(item);
+        return groups;
+      }, {});
+    }
+
+    function renderGroupedDashboards(items) {
+      const container = document.getElementById("categoryContainer");
+      const sortedItems = sortItems(items);
+      const grouped = groupByCategory(sortedItems);
+      const categories = Object.keys(grouped).sort((a, b) => a.localeCompare(b, "th"));
+
+      document.getElementById("totalCount").textContent = dashboards.length.toLocaleString("th-TH");
+      container.innerHTML = "";
+
+      if (!sortedItems.length) {
+        container.innerHTML = `<div class="empty">ไม่พบแดชบอร์ดที่ตรงกับเงื่อนไขการค้นหา</div>`;
+        return;
+      }
+
+      categories.forEach(category => {
+        const section = document.createElement("section");
+        section.className = "category-section";
+        section.id = `category-${encodeURIComponent(category)}`;
+
+        const itemsInCategory = grouped[category];
+
+        section.innerHTML = `
+          <div class="category-title">
+            <h3>หมวดหมู่: ${escapeHTML(category)}</h3>
+            <span class="category-count">${itemsInCategory.length} แดชบอร์ด</span>
+          </div>
+          <div class="gallery"></div>
+        `;
+
+        const gallery = section.querySelector(".gallery");
+
+        itemsInCategory.forEach(item => {
+          const card = document.createElement("article");
+          card.className = "dash-card";
+
+          card.innerHTML = `
+            <div class="preview">
+              <div class="window-bar">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="url-chip">${escapeHTML(item.url)}</span>
+              </div>
+              <div class="iframe-viewport">
+                <iframe
+                  loading="lazy"
+                  src="${escapeAttr(item.url)}"
+                  title="${escapeAttr(item.title)}"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen>
+                </iframe>
+                <a class="iframe-cover" href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="เปิด ${escapeAttr(item.title)}"></a>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <div class="card-title-row">
+                <div class="title-left">
+                  <div class="icon">${item.icon || "📊"}</div>
+                  <div>
+                    <h4>${escapeHTML(item.title)}</h4>
+                    <p>${escapeHTML(item.description)}</p>
+                  </div>
+                </div>
+                <div class="order">#${item.order}</div>
+              </div>
+
+              <div class="card-footer">
+                <span class="tag">${escapeHTML(item.category)}</span>
+                <a class="open-btn" href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer">เปิดเต็มหน้า ↗</a>
+              </div>
+            </div>
+          `;
+
+          gallery.appendChild(card);
+        });
+
+        container.appendChild(section);
+      });
+    }
+
+    function applyFilters() {
+      const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
+      const category = selectedCategory;
+
+      const filtered = dashboards.filter(item => {
+        const searchText = `${item.title} ${item.description} ${item.category}`.toLowerCase();
+        const matchKeyword = !keyword || searchText.includes(keyword);
+        const matchCategory = category === "all" || item.category === category;
+        return matchKeyword && matchCategory;
+      });
+
+      renderCategoryControls();
+      renderGroupedDashboards(filtered);
+    }
+
+    async function loadDashboards() {
+      try {
+        const response = await fetch(SHEET_CSV_URL, { cache: "no-store" });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+        const csvText = await response.text();
+
+        if (csvText.includes("<!DOCTYPE html>") || csvText.includes("<html")) {
+          throw new Error("Google Sheet ยังไม่ได้เปิดสิทธิ์ให้อ่านแบบสาธารณะ");
+        }
+
+        const rows = parseCSV(csvText);
+        const rawItems = rowsToObjects(rows);
+        const sheetItems = prepareData(rawItems);
+
+        dashboards = sheetItems.length ? sheetItems : FALLBACK_DASHBOARDS;
+      } catch (error) {
+        console.warn("ใช้ข้อมูลสำรอง เนื่องจากโหลด Google Sheet ไม่สำเร็จ:", error);
+        dashboards = FALLBACK_DASHBOARDS;
+      }
+
+      renderCategoryControls();
+      applyFilters();
+    }
+
+    document.getElementById("searchInput").addEventListener("input", applyFilters);
+    document.getElementById("categoryFilter").addEventListener("change", (event) => {
+      selectedCategory = event.target.value;
+      applyFilters();
+    });
+    document.getElementById("sortFilter").addEventListener("change", applyFilters);
+
+    loadDashboards();
+  </script>
+</body>
+</html>
